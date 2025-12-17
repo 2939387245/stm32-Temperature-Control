@@ -21,7 +21,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "lcd1602_i2c.h" 
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -164,7 +164,9 @@ int main(void)
   HAL_UART_Receive_IT(&huart1, &rx_byte, 1); // 开启接收中断
   RS485_RX_MODE(); // 默认为接收状态
   
-  // LCD_Init(); // 伪代码，需自行添加LCD驱动
+  LCD_Init(); // 初始化 LCD
+  LCD_SetCursor(0, 0);
+  LCD_WriteString("Temp Monitor"); // 显示静态标题
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -191,8 +193,10 @@ int main(void)
       RS485_RX_MODE(); // 切换回接收模式，等待上位机指令
       
       // 4. LCD显示
-      // LCD_ShowString(0, 0, "Temp:");
-      // LCD_ShowFloat(5, 0, current_temp);
+      LCD_SetCursor(1, 0);         // 移动光标到第2行第1列
+      LCD_WriteString("T:");       // 显示标签
+      LCD_ShowFloat(current_temp); // 显示浮点数温度
+      LCD_WriteString("C  ");      // 显示单位，并用空格覆盖可能存在的旧字符
     }
     /* USER CODE END WHILE */
 
